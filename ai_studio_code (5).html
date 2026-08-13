@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Jenn Beauty Spa | Masajes & Bienestar en Tampico, Tamaulipas</title>
+  <meta name="description" content="Descubre un oasis de calma en Tampico. Ofrecemos masajes relajantes, piedras volcánicas, tratamientos faciales y barras de Access en un ambiente de quiet luxury.">
+  
+  <!-- Open Graph / Meta etiquetas de Redes Sociales (SEO Local) -->
+  <meta property="og:title" content="Jenn Beauty Spa | Masajes & Bienestar en Tampico">
+  <meta property="og:description" content="Tratamientos corporales, faciales y masajes terapéuticos diseñados para desconectar del mundo en Tampico, Tamaulipas.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Google Fonts para tipografías premium y de alto perfil editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* PALETA DE COLORES - VARIABLES GLOBALES */
+    :root {
+      --color-ivory: #F7F1E8;      /* Fondo principal */
+      --color-gold: #C6A15B;       /* Acentos, botones, divisores */
+      --color-espresso: #2B1D14;   /* Encabezados, footer, secciones oscuras */
+      --color-charcoal: #141210;   /* Fondos oscuros alternos */
+      --color-terracotta: #B98865; /* Acentos secundarios, hovers */
+      --color-cream-text: #F5EDE0; /* Texto sobre fondos oscuros */
+      
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Jost', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* RESET GENERAL */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-ivory);
+      color: var(--color-espresso);
+      line-height: 1.7;
+      font-weight: 300;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TIPOGRAFÍAS */
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-serif);
+      color: var(--color-espresso);
+      font-weight: 300;
+    }
+
+    em {
+      font-style: italic;
+      font-family: var(--font-serif);
+      color: var(--color-gold);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-smooth);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* DISEÑO FLUIDO */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    /* ELEMENTOS COMUNES */
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .section-heading {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .gold-divider {
+      width: 45px;
+      height: 1px;
+      background: var(--color-gold);
+      margin: 1.5rem 0;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--color-gold);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 1.1rem 2.8rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border-radius: 1px;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-terracotta);
+      transform: translateY(-2px);
+    }
+
+    /* BARRA DE NAVEGACIÓN STICKY */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(247, 241, 232, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(198, 161, 91, 0.15);
+      transition: var(--transition-smooth);
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 4px 30px rgba(43, 29, 20, 0.04);
+    }
+
+    .navbar-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-monogram {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #FFFFFF;
+      background-color: var(--color-gold);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .brand-text {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+      line-height: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text small {
+      font-family: var(--font-sans);
+      font-size: 0.55rem;
+      letter-spacing: 0.35em;
+      color: var(--color-gold);
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-espresso);
+      font-weight: 400;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-gold);
+    }
+
+    .nav-links a.cta-link {
+      background: var(--color-gold);
+      color: #FFFFFF;
+      padding: 0.7rem 1.5rem;
+      border-radius: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links a.cta-link:hover {
+      background: var(--color-terracotta);
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 5px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--color-espresso);
+      transition: var(--transition-smooth);
+    }
+
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+    /* MENÚ MÓVIL */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 100%;
+      width: 100%;
+      height: 100vh;
+      background: var(--color-ivory);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.2rem;
+      transition: var(--transition-smooth);
+    }
+
+    .mobile-menu.active {
+      left: 0;
+    }
+
+    .mobile-menu a {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--color-espresso);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--color-gold);
+    }
+
+    .cta-link-mobile {
+      background: var(--color-gold);
+      color: #FFFFFF;
+      padding: 0.8rem 2.2rem;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border-radius: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .hamburger { display: none; }
+    }
+
+    /* HERO SECTION */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 100px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.12;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 2rem;
+    }
+
+    .hero-heading {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 2rem;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      opacity: 0.8;
+      max-width: 550px;
+      margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+
+    /* ABOUT SECTION */
+    .about {
+      background: #FFFFFF;
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 5.5rem; }
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+    }
+
+    .about-image {
+      position: relative;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: -15px;
+      bottom: -15px;
+      border: 1px solid var(--color-gold);
+      border-radius: 2px;
+      z-index: -1;
+    }
+
+    /* SERVICIOS SECTION (DARK COFFEE BG) */
+    .services {
+      background-color: var(--color-espresso);
+    }
+
+    .services-intro {
+      color: var(--color-cream-text);
+      opacity: 0.8;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+      font-size: 0.95rem;
+    }
+
+    .text-cream {
+      color: var(--color-cream-text);
+    }
+
+    .services-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 600px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .service-card {
+      background: var(--color-charcoal);
+      border: 1px solid rgba(198, 161, 91, 0.15);
+      padding: 2.5rem;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition-smooth);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--color-gold);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .service-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .price-promo {
+      font-family: var(--font-serif);
+      color: var(--color-gold);
+      font-size: 1.6rem;
+      font-weight: 500;
+    }
+
+    .price-regular {
+      font-size: 0.75rem;
+      color: var(--color-cream-text);
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+
+    .price-exclusive {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      border: 1px solid var(--color-gold);
+      padding: 0.25rem 0.75rem;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--color-cream-text);
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--color-cream-text);
+      opacity: 0.7;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .service-btn {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .service-btn:hover {
+      color: var(--color-terracotta);
+    }
+
+    /* CATEGORIAS PILLS */
+    .tag-section {
+      margin-top: 6rem;
+      text-align: center;
+    }
+
+    .tag-title {
+      font-size: 1.5rem;
+      color: var(--color-cream-text);
+      margin-bottom: 1.5rem;
+    }
+
+    .tag-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .tag-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(198, 161, 91, 0.15);
+      color: var(--color-cream-text);
+      opacity: 0.8;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.8rem;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+      transition: var(--transition-smooth);
+    }
+
+    .tag-pill:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+    }
+
+    /* TIMELINE AGENDAMIENTO */
+    .booking-flow {
+      background: var(--color-ivory);
+    }
+
+    .booking-intro {
+      color: var(--color-espresso);
+      opacity: 0.8;
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .timeline { grid-template-columns: repeat(5, 1fr); gap: 1.5rem; }
+    }
+
+    .timeline-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(198, 161, 91, 0.12);
+      padding: 2.5rem 1.5rem;
+      border-radius: 2px;
+      text-align: center;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-gold);
+    }
+
+    .timeline-step {
+      width: 36px;
+      height: 36px;
+      background-color: var(--color-gold);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-sans);
+    }
+
+    .timeline-item p {
+      font-size: 0.8rem;
+      color: var(--color-espresso);
+      opacity: 0.7;
+    }
+
+    /* TESTIMONIALS SECTION */
+    .testimonials {
+      background: #FFFFFF;
+      border-top: 1px solid rgba(198, 161, 91, 0.1);
+      border-bottom: 1px solid rgba(198, 161, 91, 0.1);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .testimonial-card {
+      background: var(--color-ivory);
+      padding: 2.5rem;
+      border-radius: 2px;
+      border-left: 3px solid var(--color-gold);
+    }
+
+    .stars {
+      color: var(--color-gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card p {
+      font-size: 0.9rem;
+      font-style: italic;
+      line-height: 1.8;
+      opacity: 0.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-card .author {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.6;
+      font-weight: 500;
+    }
+
+    .google-badge-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 4rem;
+    }
+
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: var(--color-ivory);
+      border: 1px solid rgba(198, 161, 91, 0.2);
+      padding: 0.75rem 2rem;
+      border-radius: 1px;
+    }
+
+    .google-badge span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--color-espresso);
+    }
+
+    /* GALERÍA DE IMÁGENES */
+    .gallery {
+      background: var(--color-ivory);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      aspect-ratio: 1/1;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(43, 29, 20, 0.9) 0%, rgba(43, 29, 20, 0.2) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay span {
+      color: var(--color-cream-text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border-left: 2px solid var(--color-gold);
+      padding-left: 0.75rem;
+    }
+
+    /* MAPA & CONTACTO */
+    .contact {
+      background: #FFFFFF;
+    }
+
+    .contact-grid {
+      display: grid;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid { grid-template-columns: 1.2fr 1fr; gap: 5.5rem; }
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .info-list li {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.95rem;
+      color: var(--color-espresso);
+      opacity: 0.85;
+      align-items: center;
+    }
+
+    .info-list svg {
+      fill: var(--color-gold);
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .social-wrapper {
+      margin-top: 3.5rem;
+      border-top: 1px solid rgba(198, 161, 91, 0.15);
+      padding-top: 2rem;
+    }
+
+    .social-wrapper span {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-icons a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-ivory);
+      border: 1px solid rgba(198, 161, 91, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-espresso);
+    }
+
+    .social-icons a:hover {
+      background: var(--color-gold);
+      color: #FFFFFF;
+      border-color: var(--color-gold);
+      transform: translateY(-2px);
+    }
+
+    .social-icons svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .map-container {
+      border-radius: 2px;
+      overflow: hidden;
+      height: 380px;
+      border: 1px solid rgba(198, 161, 91, 0.15);
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(10%) contrast(90%);
+    }
+
+    /* PIE DE PÁGINA (FOOTER) */
+    .footer {
+      background: var(--color-espresso);
+      color: var(--color-cream-text);
+      padding: 5rem 0 2rem;
+      border-top: 2px solid var(--color-gold);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-top { flex-direction: row; }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-cream-text);
+      opacity: 0.8;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-gold);
+    }
+
+    .footer .brand-text {
+      color: #FFFFFF;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--color-cream-text);
+      opacity: 0.4;
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom { flex-direction: row; }
+    }
+
+    .credits {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    /* FLOATING ACTION BUTTON (With Safe-Area adjustments) */
+    .whatsapp-float {
+      position: fixed;
+      z-index: 998;
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+      transition: var(--transition-smooth);
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    .whatsapp-float svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    /* SCROLL TRIGGER FADE/RISE */
+    .fade-rise {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .fade-rise.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating WhatsApp placement safe area offset */
+    .safe-bottom {
+      bottom: calc(1.5rem + env(safe-area-inset-bottom));
+      right: calc(1.5rem + env(safe-area-inset-right));
+    }
+
+    @media (max-width: 767px) {
+      .about-image::after { display: none; }
+      section { padding: 60px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN STICKY -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="brand">
+        <!-- Logotipo tipográfico JB Monograma -->
+        <span class="brand-monogram">JB</span>
+        <span class="brand-text">JENN BEAUTY<small>SPA CENTER</small></span>
+      </a>
+
+      <!-- Menú de Escritorio -->
+      <nav class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#como-reservar">Reservas</a>
+        <a href="#galeria">Galería</a>
+        <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Jenn%20Beauty%20Spa" target="_blank" rel="noopener" class="cta-link">
+          <!-- WhatsApp Icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;fill:currentColor;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> 
+          Reservar Cita
+        </a>
+      </nav>
+
+      <!-- Botón hamburguesa móvil -->
+      <button class="hamburger" id="hamburger" aria-label="Menú de Navegación">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MENÚ MÓVIL OVERLAY -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#inicio" onclick="closeMenu()">Inicio</a>
+    <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
+    <a href="#servicios" onclick="closeMenu()">Servicios</a>
+    <a href="#como-reservar" onclick="closeMenu()">Cómo Reservar</a>
+    <a href="#galeria" onclick="closeMenu()">Galería</a>
+    <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Jenn%20Beauty%20Spa" target="_blank" rel="noopener" class="cta-link-mobile" onclick="closeMenu()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:16px;height:16px;fill:currentColor;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agendar Cita
+    </a>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1920&q=80" alt="Experiencia de bienestar en Jenn Beauty Spa" loading="lazy">
+    </div>
+    <div class="hero-content">
+      <span class="section-label">Tampico, Tamaulipas</span>
+      <h1 class="hero-heading">Esto es lo que <em>tu cuerpo</em> está pidiendo</h1>
+      <p class="hero-sub">Desconecta del exterior y regálate una experiencia de quiet luxury. Espacios diseñados para tu profunda renovación y bienestar absoluto.</p>
+      <a href="#servicios" class="btn-primary">Explorar Tratamientos</a>
+    </div>
+  </section>
+
+  <!-- NOSOTROS / INTRO SECTION -->
+  <section class="about" id="nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text fade-rise">
+          <span class="section-label">Reserva tu Momento</span>
+          <h2 class="section-heading">Un espacio exclusivo para tu cuidado</h2>
+          <div class="gold-divider"></div>
+          <p>En Jenn Beauty Spa creemos en el lujo silencioso de tomarse una pausa. Somos un spa boutique en Lomas del Chairel, Tampico, donde no te verás expuesto al ambiente clínico de un medspa tradicional, sino envuelto en un cálido santuario de paz.</p>
+          <p>Cada tratamiento es realizado de manera exclusiva y por cita, garantizando una atención personalizada de la mano de Jenn. Aquí, la calma y el profesionalismo se unen para devolverle a tu mente y cuerpo la armonía que merecen.</p>
+        </div>
+        <div class="about-image fade-rise">
+          <img src="https://images.unsplash.com/photo-1600334189648-b0d9d3028eb2?auto=format&fit=crop&w=800&q=80" alt="Detalle relajante con velas y aceites en cabina" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS SECTION (DARK COFFEE BG) -->
+  <section class="services" id="servicios">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Experiencias y Tratamientos</span>
+        <h2 class="section-heading text-cream">Nuestra Carta de Servicios</h2>
+        <div class="gold-divider mx-auto"></div>
+        <p class="services-intro">Ofrecemos terapias corporales, faciales avanzados y masajes exclusivos con un enfoque de bienestar integral.</p>
+      </div>
+
+      <!-- Tarjetas de Servicios -->
+      <div class="services-grid">
+        
+        <!-- Servicio 1 -->
+        <div class="service-card fade-rise">
+          <div class="service-meta">
+            <span class="price-promo">$1,500 MXN</span>
+            <span class="price-regular">$2,000 MXN fin de semana</span>
+          </div>
+          <h3>Momento de Cuidado Total</h3>
+          <p>Nuestra experiencia insignia. Un viaje multisensorial que incluye masaje relajante corporal completo, limpieza facial profunda, presoterapia en piernas para estimular la circulación y aromaterapia guiada con atención personalizada.</p>
+          <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20el%20servicio%20de%20Momento%20de%20Cuidado%20Total%20en%20Jenn%20Beauty%20Spa" target="_blank" rel="noopener" class="service-btn">Reservar Cita ➔</a>
+        </div>
+
+        <!-- Servicio 2 -->
+        <div class="service-card fade-rise">
+          <div class="service-meta">
+            <span class="price-promo">$1,200 MXN</span>
+            <span class="price-regular">$1,500 MXN</span>
+          </div>
+          <h3>Pausa Total</h3>
+          <p>La combinación perfecta para liberar tanto el cuerpo como la mente. Un profundo masaje relajante corporal acompañado del método de Barras de Access para eliminar la carga mental y el estrés acumulado.</p>
+          <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20el%20servicio%20de%20Pausa%20Total%20en%20Jenn%20Beauty%20Spa" target="_blank" rel="noopener" class="service-btn">Reservar Cita ➔</a>
+        </div>
+
+        <!-- Servicio 3 -->
+        <div class="service-card fade-rise">
+          <div class="service-meta">
+            <span class="price-promo">$1,500 MXN</span>
+            <span class="price-regular">$1,800 MXN</span>
+          </div>
+          <h3>Ritual Volcánico Premium</h3>
+          <p>Un ritual ideal para contracturas y rigidez. Terapia corporal profunda utilizando piedras volcánicas calientes de basalto que se deslizan para liberar bloqueos energéticos y tensiones crónicas.</p>
+          <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20el%20servicio%20de%20Ritual%20Volc%C3%A1nico%20Premium%20en%20Jenn%20Beauty%20Spa" target="_blank" rel="noopener" class="service-btn">Reservar Cita ➔</a>
+        </div>
+
+        <!-- Servicio 4 -->
+        <div class="service-card fade-rise">
+          <div class="service-meta">
+            <span class="price-exclusive">Tratamiento Exclusivo</span>
+          </div>
+          <h3>Renovación Corporal Premium</h3>
+          <p>Un protocolo rejuvenecedor de cuerpo completo. Iniciamos con cepillado corporal en seco para activar la circulación, exfoliación suave, hidratación profunda y un masaje relajante final.</p>
+          <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20el%20servicio%20de%20Renovaci%C3%B3n%20Corporal%20Premium%20en%20Jenn%20Beauty%20Spa" target="_blank" rel="noopener" class="service-btn">Reservar Cita ➔</a>
+        </div>
+
+        <!-- Servicio 5 -->
+        <div class="service-card fade-rise">
+          <div class="service-meta">
+            <span class="price-exclusive">Tratamiento Exclusivo</span>
+          </div>
+          <h3>Ritual de Calor Envolvente</h3>
+          <p>Una experiencia de puro deleite sensorial. Disfruta de un masaje realizado con la cera derretida de una vela tibia aromática formulada con aceites vegetales hidratantes.</p>
+          <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20el%20servicio%20de%20Ritual%20de%20Calor%20Envolvente%20en%20Jenn%20Beauty%20Spa" target="_blank" rel="noopener" class="service-btn">Reservar Cita ➔</a>
+        </div>
+
+        <!-- Servicio 6 -->
+        <div class="service-card fade-rise">
+          <div class="service-meta">
+            <span class="price-exclusive">Tratamiento Exclusivo</span>
+          </div>
+          <h3>Renovación Profunda</h3>
+          <p>Especialmente diseñado para refrescar tu aspecto y descansar tus piernas. Incluye una limpieza facial profunda para eliminar impurezas junto a una sesión de presoterapia para piernas ligeras.</p>
+          <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20el%20servicio%20de%20Renovaci%C3%B3n%20Profunda%20en%20Jenn%20Beauty%20Spa" target="_blank" rel="noopener" class="service-btn">Reservar Cita ➔</a>
+        </div>
+
+      </div>
+
+      <!-- Etiquetas Adicionales de Categoría -->
+      <div class="tag-section">
+        <h3 class="tag-title fade-rise">Especialidades Adicionales</h3>
+        <div class="tag-grid">
+          <span class="tag-pill fade-rise">Skin Treatments</span>
+          <span class="tag-pill fade-rise">Blanqueamientos Corporales</span>
+          <span class="tag-pill fade-rise">Limpiezas Faciales</span>
+          <span class="tag-pill fade-rise">Masaje Relajante Terapéutico</span>
+          <span class="tag-pill fade-rise">Barras de Access Consciousness</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA EL AGENDAMIENTO -->
+  <section class="booking-flow" id="como-reservar">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="section-label">El Camino a la Calma</span>
+        <h2 class="section-heading">Cómo Reservar Tu Momento</h2>
+        <div class="gold-divider mx-auto"></div>
+        <p class="booking-intro">Mantenemos un proceso sencillo y confidencial para asegurar la privacidad de tu espacio.</p>
+      </div>
+
+      <!-- Línea de tiempo visual de 5 pasos -->
+      <div class="timeline">
+        <div class="timeline-item fade-rise">
+          <div class="timeline-step">1</div>
+          <h4>Elige tu servicio</h4>
+          <p>Revisa nuestra carta de servicios y selecciona tu tratamiento y horario deseado.</p>
+        </div>
+        <div class="timeline-item fade-rise">
+          <div class="timeline-step">2</div>
+          <h4>Confirma por mensaje</h4>
+          <p>Escríbenos a nuestro WhatsApp para validar la disponibilidad de tu bloque.</p>
+        </div>
+        <div class="timeline-item fade-rise">
+          <div class="timeline-step">3</div>
+          <h4>Realiza tu anticipo</h4>
+          <p>Reserva tu lugar mediante un depósito o transferencia de $300 MXN.</p>
+        </div>
+        <div class="timeline-item fade-rise">
+          <div class="timeline-step">4</div>
+          <h4>Envía tu comprobante</h4>
+          <p>Compártenos la captura de pantalla de tu transferencia por chat.</p>
+        </div>
+        <div class="timeline-item fade-rise">
+          <div class="timeline-step">5</div>
+          <h4>Proporciona tu nombre</h4>
+          <p>Facilítanos tu nombre completo y ¡listo! Tu espacio privado queda reservado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS SECTION -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="section-label">Experiencias Reales</span>
+        <h2 class="section-heading">Lo Que Dicen Nuestros Huéspedes</h2>
+        <div class="gold-divider mx-auto"></div>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Testimonio 1 -->
+        <div class="testimonial-card fade-rise">
+          <div class="stars">★★★★★</div>
+          <p>"La experiencia en Jenn Beauty Spa es inigualable. Jenn es sumamente profesional y atenta. Me hice el ritual de piedras volcánicas y salí sintiéndome totalmente ligera, la tensión desapareció."</p>
+          <span class="author">— S. Lozano, Tampico</span>
+        </div>
+        <!-- Testimonio 2 -->
+        <div class="testimonial-card fade-rise">
+          <div class="stars">★★★★★</div>
+          <p>"Recomiendo ampliamente las Barras de Access combinadas con el masaje. Literalmente sientes cómo se apaga el ruido de tu cabeza. El spa tiene una energía sumamente calmada y cálida."</p>
+          <span class="author">— A. Villarreal, Altamira</span>
+        </div>
+        <!-- Testimonio 3 -->
+        <div class="testimonial-card fade-rise">
+          <div class="stars">★★★★★</div>
+          <p>"El Momento de Cuidado Total vale cada centavo. La limpieza facial es muy detallada y la presoterapia en las piernas te hace sentir flotando. Excelente servicio e higiene."</p>
+          <span class="author">— M. Guerrero, Tampico</span>
+        </div>
+      </div>
+
+      <div class="google-badge-container fade-rise">
+        <div class="google-badge">
+          <!-- Google Icon (SVG) -->
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#C6A15B;margin-right:8px;"><path d="M12.24 10.285V14.4h6.887c-.648 2.41-2.519 4.114-5.136 4.114-3.34 0-6.05-2.71-6.05-6.05s2.71-6.05 6.05-6.05c1.493 0 2.859.544 3.931 1.443l3.056-3.056C19.141 2.87 15.937 1.8 12.24 1.8 6.452 1.8 1.8 6.452 1.8 12.24S6.452 22.68 12.24 22.68c5.789 0 10.441-4.652 10.441-10.44 0-.756-.081-1.485-.23-2.195H12.24z"/></svg>
+          <span>Google Reviews</span>
+          <strong style="margin-left:5px;">5.0 ★★★★★</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA DE IMÁGENES -->
+  <section class="gallery" id="galeria">
+    <div class="container">
+      <div class="text-center mb-12">
+        <span class="section-label">Atmósfera</span>
+        <h2 class="section-heading">Un Refugio de Silencio</h2>
+        <div class="gold-divider mx-auto"></div>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item fade-rise">
+          <img src="https://images.unsplash.com/photo-1600334189648-b0d9d3028eb2?auto=format&fit=crop&w=600&q=80" alt="Detalle de cabina zen y aromas" loading="lazy">
+          <div class="gallery-overlay"><span>Calidez Zen</span></div>
+        </div>
+        <div class="gallery-item fade-rise">
+          <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80" alt="Tratamiento corporal holístico en cabina" loading="lazy">
+          <div class="gallery-overlay"><span>Piedras Calientes</span></div>
+        </div>
+        <div class="gallery-item fade-rise">
+          <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80" alt="Aceites esenciales y toallas cálidas" loading="lazy">
+          <div class="gallery-overlay"><span>Detalles Premium</span></div>
+        </div>
+        <div class="gallery-item fade-rise">
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80" alt="Estética de quiet luxury en Jenn Beauty" loading="lazy">
+          <div class="gallery-overlay"><span>Oasis de Paz</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPA & CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-rise">
+          <span class="section-label">Ubicación</span>
+          <h2 class="section-heading">Estaremos felices de recibirte</h2>
+          <div class="gold-divider"></div>
+          
+          <ul class="info-list">
+            <li>
+              <!-- Map Pin Icon -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span>C. 3a. con calle D, Lomas del Chairel, 89360 Tampico, Tamps., México</span>
+            </li>
+            <li>
+              <!-- Clock Icon -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.3L11 13.5V7h1.5v5.2l3.7 2.2-.9 1.9z"/></svg>
+              <span>Por cita únicamente (Atención Exclusiva)</span>
+            </li>
+            <li>
+              <!-- Phone Icon -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79c1.44 2.56 3.51 4.62 6.07 6.07l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-16.8-7.61-16.8-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              <span><a href="tel:+528332800580">+52 833 280 0580</a></span>
+            </li>
+            <li>
+              <!-- Envelope Icon -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <span><a href="mailto:jennbeauty.mx@gmail.com">jennbeauty.mx@gmail.com</a></span>
+            </li>
+          </ul>
+
+          <div class="social-wrapper">
+            <span>Síguenos en Redes</span>
+            <div class="social-icons">
+              <!-- Facebook Icon (SVG) -->
+              <a href="https://www.facebook.com/people/Jenn-Beauty-Spa/100063641151604/" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </a>
+              <!-- Instagram Icon (SVG) -->
+              <a href="https://www.instagram.com/jennbeautyspa/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              </a>
+              <!-- WhatsApp Icon (SVG) -->
+              <a href="https://wa.me/528332800580" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-container fade-rise">
+          <iframe 
+            src="https://maps.google.com/maps?q=C.%203a.%20con%20calle%20D%2C%20Lomas%20del%20Chairel%2C%2089360%20Tampico%2C%20Tamps.&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+            allowfullscreen="" 
+            loading="lazy" 
+            title="Jenn Beauty Spa Ubicación">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA (FOOTER) -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#" class="brand">
+          <span class="brand-monogram">JB</span>
+          <span class="brand-text">JENN BEAUTY<small>SPA CENTER</small></span>
+        </a>
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#como-reservar">Reservas</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Jenn Beauty Spa. Todos los derechos reservados. | Tampico, Tamaulipas.</p>
+        <p class="credits">Quiet Luxury Concept</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP BUTTON (Mobile Safe-Area Alignment) -->
+  <a href="https://wa.me/528332800580?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita%20en%20Jenn%20Beauty%20Spa" class="whatsapp-float safe-bottom" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- SCRIPTS DE INTERACCIÓN INTERNA -->
+  <script>
+    // CONTROL DE SCROLL EN NAVBAR
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // INTERRUPTOR DE MENÚ MÓVIL (HAMBURGER)
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+    });
+
+    function closeMenu() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+    }
+
+    // ANIMACIÓN DE ELEMENTOS AL HACER SCROLL (INTERSECTION OBSERVER)
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-rise').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
